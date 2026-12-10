@@ -4,16 +4,16 @@ import bpy
 
 class FormatPackager:
     def __init__(self, json_data):
-        """
-        Initializes the exporter with the format type and output location.
-        """
+        
+        #Initializes the exporter with the format type and output location.
+        
         self.format_type = json_data["annotation_specification"].get("format", "YOLO")
         
-        # 1. Grab the relative folder path you mentioned in your JSON
+        # 1. Grab the relative folder path mentioned in your JSON
         relative_path = json_data["output_management"].get("export_path", "./output/")
         self.export_path = bpy.path.abspath(relative_path)
         
-        # 2. UNCONDITIONALLY create the main folder you mentioned in your JSON (Fixes COCO/Manifest save errors)
+        # 2. UNCONDITIONALLY create the main folder  mentioned in   JSON
         if not os.path.exists(self.export_path):
             os.makedirs(self.export_path)
         
@@ -39,7 +39,7 @@ class FormatPackager:
             }
             self.coco_anno_id = 1 # Auto-incrementing ID for annotations
             
-            # Automatically populate categories list based on your target objects
+            # Automatically populate categories list based on  target objects
             for idx, name in enumerate(target_names):
                 self.coco_data["categories"].append({
                     "id": idx,
