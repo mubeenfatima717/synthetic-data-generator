@@ -2,7 +2,7 @@ bl_info = {
     "name": "SynthGen Pro",
     "author": "Mubeen Fatima",
     "version": (1, 0),
-    "blender": (5, 0, 0),  # Matches your Blender 5.0 environment
+    "blender": (5, 0, 0),  # Matches  Blender 5.0 environment
     "location": "View3D > Sidebar > SynthGen Tab",
     "description": "Professional Synthetic Data Generator for AI Training",
     "category": "Pipeline",
