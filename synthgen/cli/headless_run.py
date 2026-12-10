@@ -3,14 +3,14 @@ import sys
 import json
 import os
 
-# Adding the current directory to sys.path so we can import our core
+# Adding the current directory to sys.path so to import  core
 # This ensures that 'from .. import core' works even in headless mode
 dir_path = os.path.dirname(os.path.realpath(__file__))
 parent_dir = os.path.dirname(dir_path)
 if parent_dir not in sys.path:
     sys.path.append(parent_dir)
 
-import core  # Importing our unified gateway
+import core  # Importing unified gateway
 
 class HeadlessRunner:
     def __init__(self):
@@ -45,7 +45,7 @@ class HeadlessRunner:
         The main production loop. No Timers, No UI, 100% CPU/GPU utilization.
         Now aligned with the updated randomizer, annotator, renderer, and exporters.
         """
-        # SECURITY CHECK: Import and enforce your license check in headless mode
+        # SECURITY CHECK: Import and enforce license check in headless mode
         try:
             from utils import license_check
             if not license_check.verify_active_license():
@@ -72,7 +72,7 @@ class HeadlessRunner:
             total_images = self.config["randomization_parameters"].get("total_images", 10)
             target_objects = rand.target_objects
             
-            # STABILITY FIX: Use safe dict get methods with fallbacks
+            # STABILITY: Use safe dict get methods with fallbacks
             res_x, res_y = self.config.get("render_configuration", {}).get("resolution", [1920, 1080])
             
             # Setup metadata logging
