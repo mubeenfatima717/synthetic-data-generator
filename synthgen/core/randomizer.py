@@ -97,7 +97,7 @@ class RandomizerEngine:
             # --- LOAD RANDOM HDRI FROM POOL ---
             hdri_list = self.config_data.get("hdri_pool", [])
             if hdri_list:
-                # Pick a random path from your JSON list
+                # Pick a random path from  JSON list
                 random_hdri_path = random.choice(hdri_list)
                 # Resolve the relative '//' path into an absolute path on your computer
                 abs_hdri_path = bpy.path.abspath(random_hdri_path)
@@ -115,7 +115,7 @@ class RandomizerEngine:
                     # Assign the randomly chosen image to the node
                     env_node.image = new_img
                     
-                    # Find the Background node so we can connect them
+                    # Find the Background node so toconnect them
                     background_node = next((n for n in nodes if n.type == 'BACKGROUND'), None)
                     if background_node:
                         # Link Color output of Environment node to Color input of Background node
@@ -127,7 +127,7 @@ class RandomizerEngine:
             # --- ADJUST WORLD STRENGTH ---
             background_node = next((n for n in nodes if n.type == 'BACKGROUND'), None)
             if background_node:
-                # Map your JSON values to a 0.1 - 1.5 range for the background
+                # Map JSON values to a 0.1 - 1.5 range for the background
                 world_strength = (new_intensity / light_range[1]) * 1.5
                 background_node.inputs[1].default_value = world_strength
 
@@ -135,7 +135,7 @@ class RandomizerEngine:
         for obj in bpy.data.objects:
             if obj.type == 'LIGHT' and obj.name.startswith("Target"):
                 if obj.data.type == 'SUN':
-                    # Suns are massive; we scale the intensity down for them
+                    # Suns are massive; scale the intensity down for them
                     obj.data.energy = new_intensity / 100.0
                 else:
                     # Point/Spot/Area lights use the raw JSON intensity
@@ -172,7 +172,7 @@ class RandomizerEngine:
 
             if not mat.use_nodes: continue
             
-            # Target the Principled BSDF using your preferred type search
+            # Target the Principled BSDF using preferred type search
             nodes = mat.node_tree.nodes
             links = mat.node_tree.links
             bsdf = next((n for n in nodes if n.type == 'BSDF_PRINCIPLED'), None)
@@ -189,12 +189,12 @@ class RandomizerEngine:
                     if not any(link.to_node == bsdf and link.to_socket == bsdf.inputs[0] for link in links):
                         links.new(tex_node.outputs[0], bsdf.inputs[0])
                     
-                    # Pick and load image from your path
+                    # Pick and load image from  path
                     if not self.texture_deck:
                         self.texture_deck = texture_files.copy()
                         random.shuffle(self.texture_deck)
                     
-                    # Draw (pop) the next texture from our shuffled deck
+                    # Draw (pop) the next texture from shuffled deck
                     random_img_name = self.texture_deck.pop()
                     full_path = os.path.join(tex_path, random_img_name)
                     new_img = bpy.data.images.load(full_path, check_existing=True)
