@@ -63,7 +63,7 @@ class BoundingBoxGenerator:
         # Cast ray from camera to object center
         hit, location, normal, index, hit_obj, matrix = self.scene.ray_cast(depsgraph, origin, direction)
 
-        # If the ray hits the object we are looking for, it is visible
+        # If the ray hits the object are looking for, it is visible
         if hit and hit_obj == obj:
             return 1.0
             
