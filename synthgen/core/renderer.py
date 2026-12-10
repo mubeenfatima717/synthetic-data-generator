@@ -6,7 +6,6 @@ class RenderController:
         """
         Initializes the controller with hardware, file paths, and mask configuration.
         """
-        # --- PRESERVED FROM YOUR INITIAL CODE ---
         self.settings = json_data.get("render_configuration", {})
         self.annotation_settings = json_data.get("annotation_specification", {})
         
@@ -36,7 +35,6 @@ class RenderController:
         scene = bpy.context.scene
         render = scene.render
         
-        # --- PRESERVED FROM YOUR INITIAL CODE ---
         # 1. Set the Engine (CYCLES or BLENDER_EEVEE)
         render.engine = self.settings.get("engine", "CYCLES")
         
@@ -210,7 +208,6 @@ class RenderController:
         """
         scene = bpy.context.scene
         
-        # --- PRESERVED FROM YOUR INITIAL CODE ---
         # Format the color image file name (e.g., img_0001.png)
         file_name = f"img_{str(frame_index).zfill(4)}.png"
         full_path = os.path.join(self.output_path, file_name)
